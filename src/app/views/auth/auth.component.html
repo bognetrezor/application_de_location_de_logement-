@@ -1,0 +1,316 @@
+<div [class]="isEmbedded ? '' : 'min-h-screen bg-gradient-to-br from-blue-50 to-white flex flex-col'">
+  
+  <!-- Header Simple (seulement en mode normal) -->
+  <header *ngIf="!isEmbedded" class="bg-white/80 backdrop-blur-sm shadow-sm border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <button 
+        (click)="goBack()"
+        class="flex items-center text-gray-600 hover:text-primary-600 transition-all duration-300 hover:bg-gray-50 px-3 py-2 rounded-lg">
+        <i class="fas fa-arrow-left mr-2"></i>
+        <span class="hidden sm:inline">Retour à l'accueil</span>
+        <span class="sm:hidden">Retour</span>
+      </button>
+      
+      <a routerLink="/" class="flex items-center space-x-2">
+        <i class="fas fa-home text-2xl text-primary-600"></i>
+        <span class="text-xl font-bold text-gradient hidden sm:inline">MonLogement.cm</span>
+      </a>
+      
+      <div class="w-16 sm:w-32"></div> <!-- Spacer pour centrer le titre -->
+    </div>
+  </header>
+
+  <!-- Contenu Principal -->
+  <main [class]="isEmbedded ? '' : 'flex-1 flex items-center justify-center py-8 px-4'">
+    <div [class]="isEmbedded ? 'w-full' : 'max-w-md w-full'">
+      
+      <!-- Card d'authentification avec animation -->
+      <div [class]="isEmbedded ? 'p-4' : 'bg-white rounded-2xl shadow-xl p-8 transform transition-all duration-500 hover:shadow-2xl border border-gray-100'">
+        
+        <!-- Titre avec animation (modifié pour le mode embedded) -->
+        <div [class]="isEmbedded ? 'text-center mb-4' : 'text-center mb-8'">
+          <div *ngIf="!isEmbedded" class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary-600 to-primary-700 rounded-full mb-4">
+            <i class="fas fa-user text-white text-2xl"></i>
+          </div>
+          <h2 [class]="isEmbedded ? 'text-xl font-bold text-gray-900 mb-2' : 'text-3xl font-bold text-gray-900 mb-2'">
+            {{ isLoginMode() ? 'Connexion' : 'Inscription' }}
+          </h2>
+          <p [class]="isEmbedded ? 'text-sm text-gray-600' : 'text-gray-600'">
+            {{ isLoginMode() 
+              ? 'Connectez-vous pour accéder à votre espace' 
+              : 'Rejoignez notre communauté dès maintenant' }}
+          </p>
+        </div>
+
+        <!-- Badge Action spécifique -->
+        <div *ngIf="getActionDetails()" class="mb-4 p-4 rounded-xl border-2 text-center transition-all duration-300"
+             [ngClass]="getActionDetails()!.color === 'green' 
+               ? 'border-green-200 bg-gradient-to-r from-green-50 to-emerald-50' 
+               : 'border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50'">
+          <div class="flex items-center justify-center space-x-2 mb-2">
+            <i class="fas text-lg"
+               [ngClass]="[getActionDetails()!.icon, getActionDetails()!.color === 'green' ? 'text-green-600' : 'text-blue-600']"></i>
+            <span class="font-bold text-base"
+                  [ngClass]="getActionDetails()!.color === 'green' ? 'text-green-800' : 'text-blue-800'">
+              {{ getActionDetails()!.title }}
+            </span>
+          </div>
+          <p class="text-xs"
+             [ngClass]="getActionDetails()!.color === 'green' ? 'text-green-700' : 'text-blue-700'">
+            {{ getActionDetails()!.description }}
+          </p>
+        </div>
+
+        <!-- Badge Forfait avec design amélioré -->
+        <div class="mb-6 p-4 rounded-xl border-2 text-center transition-all duration-300 hover:scale-105"
+             [ngClass]="getForfaitDetails().color === 'green' 
+               ? 'border-green-200 bg-gradient-to-r from-green-50 to-emerald-50' 
+               : 'border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50'">
+          <div class="flex items-center justify-center space-x-2">
+            <i class="fas text-xl animate-pulse"
+               [ngClass]="getForfaitDetails().color === 'green' 
+                 ? 'fa-gift text-green-600' 
+                 : 'fa-crown text-blue-600'"></i>
+            <span class="font-bold text-lg"
+                  [ngClass]="getForfaitDetails().color === 'green' 
+                    ? 'text-green-800' 
+                    : 'text-blue-800'">
+              Forfait {{ getForfaitDetails().name }}
+            </span>
+          </div>
+          <div class="text-sm mt-1 font-semibold"
+               [ngClass]="getForfaitDetails().color === 'green' 
+                 ? 'text-green-700' 
+                 : 'text-blue-700'">
+            {{ getForfaitDetails().price }}
+          </div>
+        </div>
+
+        <!-- Erreurs avec meilleur design -->
+        <div *ngIf="errors().length > 0" 
+             class="mb-6 p-4 bg-gradient-to-r from-red-50 to-pink-50 border-l-4 border-red-500 rounded-lg shadow-sm">
+          <div class="flex items-start">
+            <i class="fas fa-exclamation-triangle text-red-500 mr-3 mt-0.5 animate-bounce"></i>
+            <div>
+              <h4 class="text-red-800 font-semibold mb-2">Attention :</h4>
+              <ul class="text-red-700 text-sm space-y-1">
+                <li *ngFor="let error of errors()" class="flex items-start">
+                  <i class="fas fa-dot-circle text-red-500 mr-2 mt-1.5 text-xs"></i>
+                  {{ error }}
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire d'inscription -->
+        <form *ngIf="!isLoginMode()" (ngSubmit)="onSubmit()" class="space-y-5">
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="group">
+              <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+                <i class="fas fa-user mr-1"></i>Nom
+              </label>
+              <input 
+                type="text"
+                [(ngModel)]="registerForm().nom"
+                name="nom"
+                placeholder="Votre nom"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+            </div>
+            
+            <div class="group">
+              <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+                <i class="fas fa-user mr-1"></i>Prénom
+              </label>
+              <input 
+                type="text"
+                [(ngModel)]="registerForm().prenom"
+                name="prenom"
+                placeholder="Votre prénom"
+                class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+            </div>
+          </div>
+
+          <div class="group">
+            <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+              <i class="fas fa-envelope mr-1"></i>Email
+            </label>
+            <input 
+              type="email"
+              [(ngModel)]="registerForm().email"
+              name="email"
+              placeholder="votre@email.com"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+          </div>
+
+          <div class="group">
+            <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+              <i class="fas fa-phone mr-1"></i>Téléphone
+            </label>
+            <input 
+              type="tel"
+              [(ngModel)]="registerForm().telephone"
+              name="telephone"
+              placeholder="+237 6XX XXX XXX"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+          </div>
+
+          <div class="group">
+            <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+              <i class="fas fa-lock mr-1"></i>Mot de passe
+            </label>
+            <input 
+              type="password"
+              [(ngModel)]="registerForm().password"
+              name="password"
+              placeholder="Minimum 6 caractères"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+          </div>
+
+          <div class="group">
+            <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+              <i class="fas fa-lock mr-1"></i>Confirmer le mot de passe
+            </label>
+            <input 
+              type="password"
+              [(ngModel)]="registerForm().confirmPassword"
+              name="confirmPassword"
+              placeholder="Répétez votre mot de passe"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+          </div>
+
+          <div class="group">
+            <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+              <i class="fas fa-user-tag mr-1"></i>Type de compte
+            </label>
+            <select 
+              [(ngModel)]="registerForm().type"
+              name="type"
+              [disabled]="getActionDetails() !== null"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300 bg-white disabled:bg-gray-100 disabled:cursor-not-allowed">
+              <option value="locataire">🏠 Locataire</option>
+              <option value="proprietaire">🏢 Propriétaire</option>
+            </select>
+          </div>
+
+          <button 
+            type="submit"
+            [disabled]="isLoading()"
+            class="w-full py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-lg hover:from-primary-700 hover:to-primary-800 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            <i *ngIf="isLoading()" class="fas fa-spinner fa-spin mr-2"></i>
+            <i *ngIf="!isLoading()" class="fas fa-user-plus mr-2"></i>
+            {{ isLoading() ? 'Inscription en cours...' : 'Créer mon compte' }}
+          </button>
+        </form>
+
+        <!-- Formulaire de connexion -->
+        <form *ngIf="isLoginMode()" (ngSubmit)="onSubmit()" class="space-y-6">
+          
+          <div class="group">
+            <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+              <i class="fas fa-envelope mr-1"></i>Email
+            </label>
+            <input 
+              type="email"
+              [(ngModel)]="loginForm().email"
+              name="email"
+              placeholder="votre@email.com"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+          </div>
+
+          <div class="group">
+            <label class="block text-sm font-semibold text-gray-700 mb-2 group-focus-within:text-primary-600 transition-colors">
+              <i class="fas fa-lock mr-1"></i>Mot de passe
+            </label>
+            <input 
+              type="password"
+              [(ngModel)]="loginForm().password"
+              name="password"
+              placeholder="Votre mot de passe"
+              class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 hover:border-gray-300">
+          </div>
+
+          <div class="flex items-center justify-between text-sm">
+            <label class="flex items-center">
+              <input type="checkbox" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+              <span class="ml-2 text-gray-600">Se souvenir de moi</span>
+            </label>
+            <a href="#" class="text-primary-600 hover:text-primary-700 font-medium hover:underline">
+              Mot de passe oublié ?
+            </a>
+          </div>
+
+          <button 
+            type="submit"
+            [disabled]="isLoading()"
+            class="w-full py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-lg hover:from-primary-700 hover:to-primary-800 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            <i *ngIf="isLoading()" class="fas fa-spinner fa-spin mr-2"></i>
+            <i *ngIf="!isLoading()" class="fas fa-sign-in-alt mr-2"></i>
+            {{ isLoading() ? 'Connexion en cours...' : 'Se connecter' }}
+          </button>
+        </form>
+
+        <!-- Séparateur stylisé -->
+        <div class="my-8 flex items-center">
+          <div class="flex-1 border-t border-gray-200"></div>
+          <span class="mx-4 text-gray-500 text-sm bg-white px-3 font-medium">ou continuez avec</span>
+          <div class="flex-1 border-t border-gray-200"></div>
+        </div>
+
+        <!-- Boutons sociaux améliorés -->
+        <div class="space-y-3">
+          <button 
+            type="button"
+            [disabled]="isLoading()"
+            (click)="handleGoogleAuth()"
+            class="w-full flex items-center justify-center py-3 px-4 border-2 border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-all duration-300 disabled:opacity-50 group">
+            <i class="fab fa-google text-red-500 mr-3 text-lg group-hover:scale-110 transition-transform"></i>
+            <span class="text-gray-700 font-medium">Continuer avec Google</span>
+          </button>
+
+          <button 
+            type="button"
+            [disabled]="isLoading()"
+            (click)="handleAppleAuth()"
+            class="w-full flex items-center justify-center py-3 px-4 bg-black text-white rounded-lg hover:bg-gray-800 transition-all duration-300 disabled:opacity-50 group">
+            <i class="fab fa-apple mr-3 text-lg group-hover:scale-110 transition-transform"></i>
+            <span class="font-medium">Continuer avec Apple</span>
+          </button>
+        </div>
+
+        <!-- Toggle connexion/inscription -->
+        <div class="mt-8 text-center">
+          <div class="bg-gray-50 rounded-lg p-4">
+            <p class="text-gray-600 text-sm mb-2">
+              {{ isLoginMode() ? 'Nouveau sur MonLogement.cm ?' : 'Vous avez déjà un compte ?' }}
+            </p>
+            <button 
+              type="button"
+              (click)="toggleMode()"
+              [disabled]="isLoading()"
+              class="text-primary-600 font-semibold hover:text-primary-700 hover:underline transition-all duration-300 disabled:opacity-50">
+              {{ isLoginMode() ? 'Créer un compte' : 'Se connecter' }}
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Conditions d'utilisation -->
+      <div class="mt-6 text-center">
+        <p class="text-xs text-gray-500 leading-relaxed">
+          En continuant, vous acceptez nos
+          <a href="#" class="text-primary-600 hover:text-primary-700 hover:underline font-medium">Conditions d'utilisation</a>
+          et notre
+          <a href="#" class="text-primary-600 hover:text-primary-700 hover:underline font-medium">Politique de confidentialité</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer (seulement en mode normal) -->
+  <app-footer *ngIf="!isEmbedded"></app-footer>
+
+</div>

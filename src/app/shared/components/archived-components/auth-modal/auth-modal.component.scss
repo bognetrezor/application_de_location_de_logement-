@@ -1,0 +1,69 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Styles pour les inputs avec focus */
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Bouton avec animation subtile */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Styles pour les icônes sociales */
+.fab {
+  font-size: 1.125rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .max-w-md {
+    max-width: 95vw;
+  }
+  
+  .p-8 {
+    padding: 1.5rem;
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Style pour les erreurs */
+.bg-red-50 {
+  border-left: 4px solid #ef4444;
+}
+
+/* Style pour le badge forfait */
+.border-green-200 {
+  border-left: 4px solid #22c55e;
+}
+
+.border-blue-200 {
+  border-left: 4px solid #3b82f6;
+}

@@ -1,0 +1,61 @@
+/* Styles personnalisés pour le composant de réservation */
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Amélioration des radio buttons */
+input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Style pour les champs invalides */
+.border-red-500 {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 1px #ef4444;
+}
+
+/* Animation pour l'apparition du modal */
+:host {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Style pour le contenu scrollable */
+.max-h-\[90vh\] {
+  max-height: 90vh;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .max-w-2xl {
+    max-width: calc(100vw - 2rem);
+  }
+  
+  .p-6 {
+    padding: 1.5rem;
+  }
+  
+  .px-6 {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}

@@ -1,0 +1,70 @@
+/* Styles pour la page d'authentification */
+.transition-colors {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Animation douce pour les erreurs */
+.bg-red-50 {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus ring personnalisé */
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Hover effect pour les boutons */
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Style pour les icônes sociales */
+.fab {
+  font-size: 1.125rem;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 640px) {
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Style pour le badge forfait */
+.border-green-200 {
+  border-left: 4px solid #22c55e;
+}
+
+.border-blue-200 {
+  border-left: 4px solid #3b82f6;
+}
+
+/* Header fixe */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Style pour la card principale */
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}

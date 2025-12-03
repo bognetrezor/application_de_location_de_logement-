@@ -1,0 +1,103 @@
+<section class="py-16 px-4" [ngClass]="backgroundColor">
+  <div class="max-w-4xl mx-auto">
+    
+    <!-- Titre de la section -->
+    <div *ngIf="showTitle" class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        {{ context === 'add-logement' ? 'Choisissez votre forfait' : 'Choisissez votre forfait' }}
+      </h2>
+      <p class="text-lg text-gray-600">
+        {{ context === 'add-logement' ? 'Sélectionnez d\'abord votre forfait pour continuer l\'ajout de votre logement' : 'Sélectionnez le forfait qui correspond à vos besoins' }}
+      </p>
+    </div>
+
+    <!-- Cartes de forfait -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+      
+      <!-- Forfait Gratuit -->
+      <div class="border-2 border-gray-200 rounded-xl p-8 hover:border-green-500 transition-all duration-300 cursor-pointer group flex flex-col justify-between h-full"
+           (click)="onChooseGratuit()">
+        <div class="flex-grow">
+          <div class="text-center mb-6">
+            <i class="fas fa-gift text-6xl text-green-500 group-hover:scale-110 transition-transform mb-4"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-center mb-4">Forfait Gratuit</h3>
+          <p class="text-4xl font-bold text-center text-green-500 mb-6">0 FCFA</p>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Tous les services pris en charge</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">10 annonces de propriété</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Disponibilité de 30 jours</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Propriétés mises en avant</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Support complet 24/7</span>
+            </li>
+          </ul>
+        </div>
+        
+        <button class="w-full py-4 bg-green-500 text-white rounded-2xl hover:bg-green-600 transition-colors font-bold text-lg"
+                (click)="$event.stopPropagation(); onChooseGratuit()">
+          Choisir Gratuit
+        </button>
+      </div>
+      
+      <!-- Forfait Premium -->
+      <div class="border-2 border-gray-200 rounded-xl p-8 hover:border-blue-500 transition-all duration-300 cursor-pointer group relative overflow-hidden flex flex-col justify-between h-full"
+           (click)="onChoosePremium()">
+        <!-- Badge Recommandé -->
+        <div class="absolute top-6 right-6 bg-blue-500 text-white px-4 py-2 rounded-full z-10">
+          <span class="text-sm font-bold">Recommandé</span>
+        </div>
+        
+        <div class="flex-grow">
+          <div class="text-center mb-6">
+            <i class="fas fa-crown text-6xl text-blue-500 group-hover:scale-110 transition-transform mb-4"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-center mb-4">Forfait Premium</h3>
+          <p class="text-4xl font-bold text-center text-blue-500 mb-6">5.000 FCFA<span class="text-lg font-normal text-gray-500">/mois</span></p>
+          
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-center">
+              <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Tous les services pris en charge</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">20 annonces de propriété</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Disponibilité de 60 jours</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Propriétés mises en avant</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+              <span class="text-gray-700 text-lg">Support complet 24/7</span>
+            </li>
+          </ul>
+        </div>
+        
+        <button class="w-full py-4 bg-blue-500 text-white rounded-2xl hover:bg-blue-600 transition-colors font-bold text-lg"
+                (click)="$event.stopPropagation(); onChoosePremium()">
+          Choisir Premium
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

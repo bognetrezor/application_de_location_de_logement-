@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>MonLogement.cm - Location de logements au Cameroun</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trouvez votre logement idéal dans les sous-quartiers du Cameroun">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <app-root></app-root>
+  
+  <!-- Google Maps API -->
+  <script>
+    function initMap() {
+      // Cette fonction sera appelée quand Google Maps sera chargé
+      console.log('Google Maps API chargé');
+    }
+    
+    // Gestion d'erreur Google Maps
+    function gm_authFailure() {
+      console.log('Erreur d\'authentification Google Maps');
+      // Masquer les cartes en cas d'erreur
+      const mapElements = document.querySelectorAll('[data-google-map]');
+      mapElements.forEach(el => {
+        el.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; background: #f3f4f6; color: #6b7280; font-size: 14px;">Carte temporairement indisponible</div>';
+      });
+    }
+  </script>
+  
+  <!-- REMPLACEZ VOTRE_CLE_API_GOOGLE_MAPS par votre vraie clé -->
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=VOTRE_CLE_API_GOOGLE_MAPS&callback=initMap&libraries=places">
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <app-header (addLogement)="controller.openAddLogement()"></app-header>
+
+  <!-- Hero Section avec Barre de Recherche -->
+  <section class="relative bg-gradient-to-br from-primary-600 to-primary-800 py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-8">
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 animate-fade-in">
+          Trouvez votre logement idéal
+        </h1>
+        <p class="text-xl text-primary-100 animate-fade-in animation-delay-200">
+          Dans les sous-quartiers du Cameroun
+        </p>
+      </div>
+      
+      <!-- Barre de recherche -->
+      <app-search-bar
+        [searchQuery]="controller.searchQuery"
+        [selectedTaille]="controller.selectedTaille"
+        [selectedNombrePieces]="controller.selectedNombrePieces"
+        (search)="controller.onSearch()"
+        (reset)="controller.resetFilters()">
+      </app-search-bar>
+    </div>
+  </section>
+
+  <!-- Section des logements -->
+  <section class="py-12 px-4 logements-section">
+    <div class="max-w-7xl mx-auto">
+      <!-- Titre et stats -->
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-2xl font-bold text-gray-800">
+          Logements disponibles
+        </h2>
+        <p class="text-gray-600">
+          {{ controller.logements().length }} logement(s) trouvé(s)
+        </p>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="controller.loading()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let i of [1,2,3,4,5,6]" class="skeleton h-96 rounded-xl"></div>
+      </div>
+
+      <!-- Liste des logements -->
+      <div *ngIf="!controller.loading()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <app-logement-card
+          *ngFor="let logement of controller.logements()"
+          [logement]="logement"
+          (click)="controller.navigateToDetail(logement.id)"
+          class="cursor-pointer transform transition-all duration-300 hover:scale-105">
+        </app-logement-card>
+      </div>
+
+      <!-- Message si aucun logement -->
+      <div *ngIf="!controller.loading() && controller.logements().length === 0" 
+           class="text-center py-16">
+        <i class="fas fa-home text-6xl text-gray-300 mb-4"></i>
+        <h3 class="text-xl font-semibold text-gray-600 mb-2">
+          Aucun logement trouvé
+        </h3>
+        <p class="text-gray-500">
+          Essayez de modifier vos critères de recherche
+        </p>
+        <button 
+          (click)="controller.resetFilters()"
+          class="mt-4 px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
+          Réinitialiser les filtres
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dialog Forfait -->
+  <app-forfait-dialog
+    *ngIf="controller.showForfaitDialog()"
+    (close)="controller.closeForfaitDialog()"
+    (selectForfait)="controller.selectForfait($event)">
+  </app-forfait-dialog>
+
+  <!-- Section Features -->
+  <app-features-section></app-features-section>
+
+  <!-- Section Pricing -->
+  <app-pricing-section 
+    [context]="'home'"
+    [backgroundColor]="'bg-gray-50'"
+    [showTitle]="true"
+    (forfaitSelected)="controller.selectForfait($event)">
+  </app-pricing-section>
+
+  <!-- Dialog Réservation -->
+  <app-reservation-achat
+    *ngIf="controller.selectedLogementForReservation()"
+    [logement]="controller.selectedLogementForReservation()!"
+    [isVisible]="controller.showReservationDialog()"
+    (close)="controller.closeReservationDialog()"
+    (reservationCreated)="controller.onReservationCreated($event)">
+  </app-reservation-achat>
+
+  <!-- Footer -->
+  <app-footer></app-footer>
+</div>

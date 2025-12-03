@@ -1,0 +1,133 @@
+:host {
+  display: block;
+}
+
+// Animation pour les éléments du formulaire
+form {
+  > div {
+    opacity: 0;
+    animation: fadeInUp 0.5s ease-out forwards;
+    
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 100}ms;
+      }
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Styles pour le drag & drop
+.border-dashed {
+  position: relative;
+  
+  &.drag-over {
+    border-color: theme('colors.primary.500');
+    background-color: theme('colors.primary.50');
+  }
+}
+
+// Animation pour les commodités sélectionnées
+label {
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Style pour les images uploadées
+.relative img {
+  transition: transform 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// Animation de chargement
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fa-spinner {
+  animation: spin 1s linear infinite;
+}
+
+// Animation fade-in pour les sections
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Style pour le bouton d'édition du forfait
+.font-semibold.cursor-pointer {
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .fa-edit {
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover .fa-edit {
+    opacity: 1;
+  }
+}
+
+// Styles pour les cartes de forfait (identiques à forfait-dialog)
+.group {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Animation des icônes
+.fa-gift, .fa-crown {
+  transition: transform 0.3s ease;
+}
+
+.group:hover .fa-gift,
+.group:hover .fa-crown {
+  transform: scale(1.1);
+}
+
+// Animation des boutons
+button {
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+}

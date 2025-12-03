@@ -1,0 +1,376 @@
+<div *ngIf="isVisible" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" 
+     (click)="onBackdropClick($event)">
+  
+  <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+       (click)="$event.stopPropagation()">
+    
+    <!-- En-tête -->
+    <div class="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 rounded-t-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-800">Réservation</h2>
+          <p class="text-gray-600 mt-1">Réservez ce logement pour une future location</p>
+        </div>
+        <button 
+          (click)="onClose()"
+          class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+          <i class="fas fa-times text-gray-500 text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenu du formulaire -->
+    <div class="p-6" *ngIf="!reservationResult()">
+      <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Informations du logement (pré-remplies) -->
+        <div class="mb-8 p-4 bg-blue-50 border border-blue-200 rounded-xl">
+          <h3 class="text-lg font-semibold text-blue-800 mb-3 flex items-center">
+            <i class="fas fa-home mr-2"></i>
+            Informations du logement
+          </h3>
+          <div class="space-y-2">
+            <div class="flex items-center">
+              <span class="font-medium text-blue-700 w-24">Titre:</span>
+              <span class="text-blue-900">{{ logement.titre }}</span>
+            </div>
+            <div class="flex items-center">
+              <span class="font-medium text-blue-700 w-24">Prix:</span>
+              <span class="text-blue-900 font-bold">{{ logement.prix | number }} FCFA/mois</span>
+            </div>
+            <div class="flex items-center">
+              <span class="font-medium text-blue-700 w-24">Propriétaire:</span>
+              <span class="text-blue-900">{{ logement.proprietaire.nom }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informations de l'acheteur -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+            <i class="fas fa-user mr-2 text-green-600"></i>
+            Informations de l'acheteur
+          </h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Nom complet -->
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Nom complet <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                formControlName="nomComplet"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                placeholder="Votre nom complet"
+                [class.border-red-500]="f['nomComplet'].invalid && (f['nomComplet'].dirty || showValidationErrors())">
+              <div *ngIf="f['nomComplet'].invalid && (f['nomComplet'].dirty || showValidationErrors())" 
+                   class="text-red-500 text-sm mt-1">
+                <span *ngIf="f['nomComplet'].errors?.['required']">Le nom complet est requis</span>
+                <span *ngIf="f['nomComplet'].errors?.['minlength']">Le nom doit contenir au moins 2 caractères</span>
+              </div>
+            </div>
+
+            <!-- Numéro de paiement -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Veuillez entrer votre numéro de paiement <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="tel"
+                formControlName="numeroPaiement"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                placeholder="6XX XXX XXX"
+                [class.border-red-500]="f['numeroPaiement'].invalid && (f['numeroPaiement'].dirty || showValidationErrors())">
+              <div *ngIf="f['numeroPaiement'].invalid && (f['numeroPaiement'].dirty || showValidationErrors())" 
+                   class="text-red-500 text-sm mt-1">
+                <span *ngIf="f['numeroPaiement'].errors?.['required']">Le numéro de paiement est requis</span>
+                <span *ngIf="f['numeroPaiement'].errors?.['pattern']">Format de numéro invalide</span>
+              </div>
+            </div>
+
+            <!-- Téléphone -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Numéro de téléphone <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="tel"
+                formControlName="telephone"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                placeholder="+237 6XX XXX XXX"
+                [class.border-red-500]="f['telephone'].invalid && (f['telephone'].dirty || showValidationErrors())">
+              <div *ngIf="f['telephone'].invalid && (f['telephone'].dirty || showValidationErrors())" 
+                   class="text-red-500 text-sm mt-1">
+                <span *ngIf="f['telephone'].errors?.['required']">Le téléphone est requis</span>
+                <span *ngIf="f['telephone'].errors?.['pattern']">Format de téléphone invalide</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Détails de la réservation -->
+        <div class="mb-8">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+            <i class="fas fa-calendar mr-2 text-purple-600"></i>
+            Détails de la réservation
+          </h3>
+
+          <!-- Date de réservation -->
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Veuillez entrer une date de réservation <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="date"
+              formControlName="dateReservation"
+              [min]="getMinDate()"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              [class.border-red-500]="f['dateReservation'].invalid && (f['dateReservation'].dirty || showValidationErrors())">
+            <div *ngIf="f['dateReservation'].invalid && (f['dateReservation'].dirty || showValidationErrors())" 
+                 class="text-red-500 text-sm mt-1">
+              <span *ngIf="f['dateReservation'].errors?.['required']">La date de réservation est requise</span>
+            </div>
+          </div>
+          
+          <!-- Durée de location -->
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Durée de location <span class="text-red-500">*</span>
+            </label>
+            <select
+              formControlName="dureeEnMois"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              [class.border-red-500]="f['dureeEnMois'].invalid && (f['dureeEnMois'].dirty || showValidationErrors())">
+              <option value="3">3 mois</option>
+              <option value="6">6 mois (recommandé)</option>
+              <option value="12">12 mois</option>
+              <option value="24">24 mois</option>
+            </select>
+            <div *ngIf="f['dureeEnMois'].invalid && (f['dureeEnMois'].dirty || showValidationErrors())" 
+                 class="text-red-500 text-sm mt-1">
+              <span *ngIf="f['dureeEnMois'].errors?.['required']">La durée est requise</span>
+            </div>
+          </div>
+
+          <!-- Mode de paiement -->
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Mode de paiement <span class="text-red-500">*</span>
+            </label>
+            <select
+              formControlName="modePaiement"
+              (change)="onModePaiementChange($event)"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+              <option value="">Élire un mode de paiement</option>
+              <option value="mtn">📱 MTN Money</option>
+              <option value="orange">🧡 Orange Money</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Validation -->
+        <div class="mb-6">
+          <label class="flex items-start cursor-pointer">
+            <input
+              type="checkbox"
+              formControlName="accepteReservation"
+              class="mt-1 text-blue-600 focus:ring-blue-500 rounded"
+              [class.border-red-500]="f['accepteReservation'].invalid && showValidationErrors()">
+            <span class="ml-3 text-sm text-gray-700">
+              <span class="font-medium">Je souhaite réserver ce logement pour une future location.</span>
+              <br>
+              <span class="text-gray-500">
+                En cochant cette case, je confirme mon intention sérieuse de louer ce bien immobilier.
+              </span>
+            </span>
+          </label>
+          <div *ngIf="f['accepteReservation'].invalid && showValidationErrors()" 
+               class="text-red-500 text-sm mt-1">
+            Vous devez accepter la réservation pour continuer
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-4 pt-4 border-t border-gray-200">
+          <button
+            type="button"
+            (click)="onClose()"
+            class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+            Annuler
+          </button>
+          <button
+            type="submit"
+            [disabled]="isSubmitting()"
+            class="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium flex items-center justify-center">
+            <span *ngIf="!isSubmitting()">✅ Réserver maintenant</span>
+            <div *ngIf="isSubmitting()" class="flex items-center">
+              <i class="fas fa-spinner animate-spin mr-2"></i>
+              Traitement en cours...
+            </div>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Popup de paiement -->
+    <div *ngIf="showPaiementPopup()" class="fixed inset-0 bg-black/70 z-60 flex items-center justify-center p-4"
+         (click)="onPaiementBackdropClick($event)">
+      <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6"
+           (click)="$event.stopPropagation()">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-credit-card text-2xl text-blue-600"></i>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">
+            Paiement {{ selectedModePaiement() === 'mtn' ? 'MTN Money' : 'Orange Money' }}
+          </h3>
+          <p class="text-gray-600">
+            Veuillez payer {{ reservationForm.get('dureeEnMois')?.value || 6 }} mois de loyer pour valider votre réservation
+          </p>
+        </div>
+        
+        <div class="mb-6">
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+            <div class="flex justify-between items-center">
+              <span class="font-medium text-blue-800">Prix mensuel :</span>
+              <span class="font-bold text-blue-900">{{ logement.prix | number }} FCFA</span>
+            </div>
+            <div class="flex justify-between items-center border-t border-blue-200 pt-2 mt-2">
+              <span class="font-medium text-blue-800">{{ reservationForm.get('dureeEnMois')?.value || 6 }} mois de loyer :</span>
+              <span class="font-bold text-blue-900 text-lg">{{ (logement.prix * (reservationForm.get('dureeEnMois')?.value || 6)) | number }} FCFA</span>
+            </div>
+          </div>
+          
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Montant à payer <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="number"
+            [(ngModel)]="montantPaiement"
+            (input)="validateMontant()"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            [class.border-red-500]="montantPaiement && montantPaiement < (logement.prix * (reservationForm.get('dureeEnMois')?.value || 6))"
+            placeholder="Entrez le montant">
+          <div *ngIf="montantPaiement && montantPaiement < (logement.prix * (reservationForm.get('dureeEnMois')?.value || 6))" 
+               class="text-red-500 text-sm mt-1">
+            Le montant doit être égal à {{ reservationForm.get('dureeEnMois')?.value || 6 }} mois de loyer ({{ (logement.prix * (reservationForm.get('dureeEnMois')?.value || 6)) | number }} FCFA)
+          </div>
+          <div *ngIf="montantPaiement && montantPaiement > (logement.prix * (reservationForm.get('dureeEnMois')?.value || 6))" 
+               class="text-orange-500 text-sm mt-1">
+            Le montant dépasse {{ reservationForm.get('dureeEnMois')?.value || 6 }} mois de loyer
+          </div>
+        </div>
+        
+        <div class="flex gap-3">
+          <button
+            (click)="cancelPaiement()"
+            class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+            Annuler
+          </button>
+          <button
+            (click)="confirmPaiement()"
+            [disabled]="!isPaiementValid()"
+            class="flex-1 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium">
+            Confirmer le paiement
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Résultat de la réservation -->
+    <div *ngIf="reservationResult()" class="p-6">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-check text-2xl text-green-600"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-green-800 mb-2">🎉 Réservation Confirmée !</h3>
+        <p class="text-gray-600">Votre demande de réservation a été envoyée avec succès</p>
+      </div>
+
+      <!-- Détails de la réservation -->
+      <div class="bg-gray-50 rounded-xl p-6 mb-6">
+        <h4 class="font-semibold text-gray-800 mb-4">📋 Détails de votre réservation</h4>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <span class="font-medium text-gray-600">ID de réservation:</span>
+            <p class="text-gray-800 font-mono">{{ reservationResult()!.id }}</p>
+          </div>
+          <div>
+            <span class="font-medium text-gray-600">Date de réservation:</span>
+            <p class="text-gray-800">{{ reservationResult()!.reservation.dateReservation | date:'dd/MM/yyyy à HH:mm' }}</p>
+          </div>
+          <div>
+            <span class="font-medium text-gray-600">Nom complet:</span>
+            <p class="text-gray-800">{{ reservationResult()!.acheteur.nomComplet }}</p>
+          </div>
+          <div>
+            <span class="font-medium text-gray-600">Numéro de paiement:</span>
+            <p class="text-gray-800">{{ reservationResult()!.acheteur.numeroPaiement }}</p>
+          </div>
+          <div>
+            <span class="font-medium text-gray-600">Téléphone:</span>
+            <p class="text-gray-800">{{ reservationResult()!.acheteur.telephone }}</p>
+          </div>
+          <div>
+            <span class="font-medium text-gray-600">Mode de paiement:</span>
+            <p class="text-gray-800">
+              {{ reservationResult()!.reservation.modePaiement === 'mtn' ? '📱 MTN Money' : '🧡 Orange Money' }}
+            </p>
+          </div>
+          <div>
+            <span class="font-medium text-gray-600">Date de réservation souhaitée:</span>
+            <p class="text-gray-800">{{ reservationResult()!.reservation.dateReservationSouhaitee | date:'dd/MM/yyyy' }}</p>
+          </div>
+          <div>
+            <span class="font-medium text-gray-600">Statut:</span>
+            <span class="inline-flex px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded-full">
+              En attente de confirmation
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prochaines étapes -->
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
+        <h4 class="font-semibold text-blue-800 mb-3 flex items-center">
+          <i class="fas fa-info-circle mr-2"></i>
+          Prochaines étapes
+        </h4>
+        <ul class="space-y-2 text-sm text-blue-700">
+          <li class="flex items-start">
+            <i class="fas fa-check text-green-500 mr-2 mt-0.5"></i>
+            Le propriétaire sera notifié de votre demande
+          </li>
+          <li class="flex items-start">
+            <i class="fas fa-clock text-yellow-500 mr-2 mt-0.5"></i>
+            Vous recevrez une confirmation sous 24-48h
+          </li>
+          <li class="flex items-start">
+            <i class="fas fa-calendar text-blue-500 mr-2 mt-0.5"></i>
+            La réservation sera effective à la date demandée
+          </li>
+          <li class="flex items-start">
+            <i class="fas fa-phone text-purple-500 mr-2 mt-0.5"></i>
+            Le paiement sera traité via votre mode choisi
+          </li>
+        </ul>
+      </div>
+
+      <!-- Actions finales -->
+      <div class="flex gap-4">
+        <button
+          (click)="onNewReservation()"
+          class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+          Nouvelle réservation
+        </button>
+        <button
+          (click)="onClose()"
+          class="flex-1 px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

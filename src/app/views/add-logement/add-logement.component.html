@@ -1,0 +1,416 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <button 
+        (click)="goBack()"
+        class="flex items-center text-gray-600 hover:text-primary-600 transition-colors">
+        <i class="fas fa-arrow-left mr-2"></i>
+        Retour
+      </button>
+      <h1 class="text-xl font-bold text-gradient">
+        {{ showForfaitSelection() ? 'Choisissez votre forfait' : 'Ajouter un logement' }}
+      </h1>
+      <div *ngIf="!showForfaitSelection()" class="flex items-center space-x-2">
+        <span class="text-sm text-gray-600">Forfait:</span>
+        <span [ngClass]="selectedForfait === 'payant' ? 'text-blue-600' : 'text-green-600'"
+              class="font-semibold cursor-pointer hover:underline"
+              (click)="changeSelectedForfait()">
+          {{ selectedForfait === 'payant' ? 'Premium' : 'Gratuit' }}
+          <i class="fas fa-edit ml-1 text-xs"></i>
+        </span>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Sélection de forfait -->
+  <div *ngIf="showForfaitSelection()" class="max-w-4xl mx-auto px-4 py-8 animate-fade-in">
+    <div class="mb-6 text-center">
+      <p class="text-gray-600">
+        <i class="fas fa-info-circle mr-2 text-primary-500"></i>
+        Sélectionnez d'abord votre forfait pour continuer l'ajout de votre logement
+      </p>
+    </div>
+    
+    <!-- Section Pricing identique à la page d'accueil -->
+    <section class="py-16 px-4 bg-gray-50">
+      <div class="max-w-4xl mx-auto">
+        <!-- Titre de la section -->
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Choisissez votre forfait
+          </h2>
+          <p class="text-lg text-gray-600">
+            Sélectionnez le forfait qui correspond à vos besoins
+          </p>
+        </div>
+
+        <!-- Cartes de forfait -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          
+          <!-- Forfait Gratuit -->
+          <div class="border-2 border-gray-200 rounded-xl p-8 hover:border-green-500 transition-all duration-300 cursor-pointer group flex flex-col justify-between h-full"
+               (click)="selectForfait('gratuit')">
+            <div class="flex-grow">
+              <div class="text-center mb-6">
+                <i class="fas fa-gift text-6xl text-green-500 group-hover:scale-110 transition-transform mb-4"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-center mb-4">Forfait Gratuit</h3>
+              <p class="text-4xl font-bold text-center text-green-500 mb-6">0 FCFA</p>
+              
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Tous les services pris en charge</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">10 annonces de propriété</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Disponibilité de 30 jours</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Propriétés mises en avant</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Support complet 24/7</span>
+                </li>
+              </ul>
+            </div>
+            
+            <button class="w-full py-4 bg-green-500 text-white rounded-2xl hover:bg-green-600 transition-colors font-bold text-lg"
+                    (click)="$event.stopPropagation(); selectForfait('gratuit')">
+              Choisir Gratuit
+            </button>
+          </div>
+          
+          <!-- Forfait Premium -->
+          <div class="border-2 border-gray-200 rounded-xl p-8 hover:border-blue-500 transition-all duration-300 cursor-pointer group relative overflow-hidden flex flex-col justify-between h-full"
+               (click)="selectForfait('payant')">
+            <!-- Badge Recommandé -->
+            <div class="absolute top-6 right-6 bg-blue-500 text-white px-4 py-2 rounded-full z-10">
+              <span class="text-sm font-bold">Recommandé</span>
+            </div>
+            
+            <div class="flex-grow">
+              <div class="text-center mb-6">
+                <i class="fas fa-crown text-6xl text-blue-500 group-hover:scale-110 transition-transform mb-4"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-center mb-4">Forfait Premium</h3>
+              <p class="text-4xl font-bold text-center text-blue-500 mb-6">5.000 FCFA<span class="text-lg font-normal text-gray-500">/mois</span></p>
+              
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Tous les services pris en charge</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">20 annonces de propriété</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Disponibilité de 60 jours</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Propriétés mises en avant</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-blue-500 mr-4 text-lg"></i>
+                  <span class="text-gray-700 text-lg">Support complet 24/7</span>
+                </li>
+              </ul>
+            </div>
+            
+            <button class="w-full py-4 bg-blue-500 text-white rounded-2xl hover:bg-blue-600 transition-colors font-bold text-lg"
+                    (click)="$event.stopPropagation(); selectForfait('payant')">
+              Choisir Premium
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contenu du formulaire -->
+  <div *ngIf="!showForfaitSelection()" class="max-w-3xl mx-auto px-4 py-8 animate-fade-in">
+    <!-- Erreurs -->
+    <div *ngIf="errors().length > 0" class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+      <h3 class="text-red-800 font-semibold mb-2">
+        <i class="fas fa-exclamation-circle mr-2"></i>
+        Veuillez corriger les erreurs suivantes:
+      </h3>
+      <ul class="list-disc list-inside text-red-700">
+        <li *ngFor="let error of errors()">{{ error }}</li>
+      </ul>
+    </div>
+    
+    <form (ngSubmit)="onSubmit()" class="bg-white rounded-xl shadow-md p-8 space-y-6">
+      <!-- Informations générales -->
+      <div>
+        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+          <i class="fas fa-info-circle text-primary-500 mr-2"></i>
+          Informations générales
+        </h2>
+        
+        <!-- Titre -->
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Titre de l'annonce <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text"
+            [(ngModel)]="titre"
+            name="titre"
+            placeholder="Ex: Studio moderne à Mimboman"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+        </div>
+        
+        <!-- Type et prix -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Type de logement <span class="text-red-500">*</span>
+            </label>
+            <select 
+              [(ngModel)]="type"
+              name="type"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+              <option value="chambre">Chambre</option>
+              <option value="studio">Studio</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Prix mensuel (FCFA) <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="number"
+              [(ngModel)]="prix"
+              name="prix"
+              placeholder="50000"
+              min="0"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+          </div>
+        </div>
+        
+        <!-- Surface et pièces -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Surface (m²) <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="number"
+              [(ngModel)]="surface"
+              name="surface"
+              placeholder="25"
+              min="1"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Nombre de pièces <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="number"
+              [(ngModel)]="nombrePieces"
+              name="nombrePieces"
+              placeholder="1"
+              min="1"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+          </div>
+        </div>
+        
+        <!-- Description -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            Description <span class="text-red-500">*</span>
+          </label>
+          <textarea 
+            [(ngModel)]="description"
+            name="description"
+            rows="4"
+            placeholder="Décrivez votre logement en détail..."
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"></textarea>
+        </div>
+      </div>
+      
+      <!-- Localisation -->
+      <div>
+        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+          <i class="fas fa-map-marker-alt text-primary-500 mr-2"></i>
+          Localisation
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Ville <span class="text-red-500">*</span>
+            </label>
+            <select 
+              [(ngModel)]="ville"
+              name="ville"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+              <option value="Yaoundé">Yaoundé</option>
+              <option value="Douala">Douala</option>
+              <option value="Bafoussam">Bafoussam</option>
+              <option value="Bamenda">Bamenda</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Quartier <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="text"
+              [(ngModel)]="quartier"
+              name="quartier"
+              placeholder="Ex: Mimboman"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Sous-quartier <span class="text-red-500">*</span>
+            </label>
+            <input 
+              type="text"
+              [(ngModel)]="sousQuartier"
+              name="sousQuartier"
+              placeholder="Ex: Entrée 8"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+          </div>
+        </div>
+      </div>
+      
+      <!-- Commodités -->
+      <div>
+        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+          <i class="fas fa-check-circle text-primary-500 mr-2"></i>
+          Commodités
+        </h2>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <label 
+            *ngFor="let commodite of commoditesOptions"
+            class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-50 transition-colors"
+            [ngClass]="commodites().includes(commodite) ? 'border-primary-500 bg-primary-50' : 'border-gray-300'">
+            <input 
+              type="checkbox"
+              [checked]="commodites().includes(commodite)"
+              (change)="toggleCommodite(commodite)"
+              class="mr-2 text-primary-600 focus:ring-primary-500">
+            <span [ngClass]="commodites().includes(commodite) ? 'text-primary-700 font-medium' : 'text-gray-700'">
+              {{ commodite }}
+            </span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Images -->
+      <div>
+        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+          <i class="fas fa-camera text-primary-500 mr-2"></i>
+          Photos du logement
+        </h2>
+        
+        <div class="mb-2">
+          <p class="text-sm text-gray-600">
+            <i class="fas fa-info-circle mr-1"></i>
+            {{ selectedForfait === 'gratuit' ? 'Maximum 3 photos' : 'Photos et vidéos illimitées' }}
+          </p>
+        </div>
+        
+        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-primary-400 transition-colors">
+          <input 
+            type="file"
+            multiple
+            accept="image/*,video/*"
+            (change)="onImageChange($event)"
+            #fileInput
+            class="hidden">
+          
+          <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+          <p class="text-gray-600 mb-2">Glissez vos images ici ou</p>
+          <button 
+            type="button"
+            (click)="fileInput.click()"
+            class="px-4 py-2 bg-primary-100 text-primary-700 rounded-lg hover:bg-primary-200 transition-colors">
+            Parcourir
+          </button>
+          
+          <!-- Aperçu des images -->
+          <div *ngIf="images().length > 0" class="mt-4 grid grid-cols-3 gap-2">
+            <div *ngFor="let image of images(); let i = index" class="relative">
+              <img 
+                [src]="image"
+                class="w-full h-24 object-cover rounded-lg">
+              <span 
+                *ngIf="i === 0"
+                class="absolute top-1 left-1 px-2 py-1 bg-primary-500 text-white text-xs rounded">
+                Principal
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Boutons d'action -->
+      <div class="flex justify-between pt-6 border-t">
+        <button 
+          type="button"
+          (click)="goBack()"
+          class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+          Annuler
+        </button>
+        
+        <button 
+          type="submit"
+          [disabled]="submitting()"
+          class="px-8 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center">
+          <i class="fas fa-save mr-2"></i>
+          {{ submitting() ? 'Publication...' : 'Publier l\'annonce' }}
+        </button>
+      </div>
+    </form>
+    
+    <!-- Info forfait -->
+    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+      <h3 class="font-semibold text-blue-800 mb-2">
+        <i class="fas fa-info-circle mr-2"></i>
+        Informations sur votre forfait
+      </h3>
+      <div *ngIf="selectedForfait === 'gratuit'">
+        <p class="text-blue-700">Avec le forfait gratuit, votre annonce sera :</p>
+        <ul class="list-disc list-inside text-blue-700 mt-2">
+          <li>Visible pendant 30 jours</li>
+          <li>Limitée à 3 photos maximum</li>
+          <li>Affichée après les annonces premium</li>
+        </ul>
+      </div>
+      <div *ngIf="selectedForfait === 'payant'">
+        <p class="text-blue-700">Avec le forfait Premium, vous bénéficiez de :</p>
+        <ul class="list-disc list-inside text-blue-700 mt-2">
+          <li>Visibilité illimitée</li>
+          <li>Photos et vidéos illimitées</li>
+          <li>Mise en avant de votre annonce</li>
+          <li>Statistiques détaillées</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <app-footer></app-footer>
+</div>
